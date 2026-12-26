@@ -114,7 +114,7 @@ content or identifiers. Billing, anonymous signup, and horizontal storage remain
 ## Agent-native
 
 - Official **MCP server** - agents call `check_content` as a native read-only tool.
-- **Programmatic API-key issuance** — agents self-onboard, no dashboard step.
+- API keys are set by the operator through `CHAFFNET_API_KEYS`; see [hosted mode](docs/hosted.md).
 - `/llms.txt`, a single-endpoint OpenAPI spec, and copy-paste `curl` examples.
 - **Batch endpoint** for processing queues.
 
