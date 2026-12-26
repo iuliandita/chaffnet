@@ -34,7 +34,7 @@ jobs:
       - name: Verify npm
         run: |
           set -euo pipefail
-          test "$(npm --version)" = "11.12.1"
+          test "$(npm --version)" = "11.21.3"
       - name: Validate release ref
         env:
           RELEASE_TAG: ${{ github.event.release.tag_name }}
