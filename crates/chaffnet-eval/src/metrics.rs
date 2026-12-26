@@ -72,9 +72,9 @@ fn threshold_metrics(samples: &[LabeledScore], threshold: f64) -> ThresholdMetri
     let predicted_positive = confusion.true_positive + confusion.false_positive;
     let actual_positive = confusion.true_positive + confusion.false_negative;
     let precision = (predicted_positive > 0)
-        .then(|| confusion.true_positive as f64 / predicted_positive as f64);
+        .then_some(confusion.true_positive as f64 / predicted_positive as f64);
     let recall =
-        (actual_positive > 0).then(|| confusion.true_positive as f64 / actual_positive as f64);
+        (actual_positive > 0).then_some(confusion.true_positive as f64 / actual_positive as f64);
     let f1 = match (precision, recall) {
         (Some(precision), Some(recall)) if precision + recall > 0.0 => {
             Some(2.0 * precision * recall / (precision + recall))
