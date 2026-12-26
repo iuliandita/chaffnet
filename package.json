@@ -5,7 +5,7 @@
     "packages/*"
   ],
   "devDependencies": {
-    "typescript": "7.0.2"
+    "typescript": "7.1.2"
   },
   "scripts": {
     "build:mcp": "bun run build:sdk && bun run --cwd packages/chaffnet-mcp build",
