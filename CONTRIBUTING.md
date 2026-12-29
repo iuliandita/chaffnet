@@ -11,7 +11,7 @@ chaffnet is an early-alpha project. Small, focused pull requests are easiest to 
 
 ## Development setup
 
-The repository uses stable Rust, Python 3.12 with uv, and Bun 1.3.14.
+The repository uses stable Rust, Python 3.12 with uv, and Bun 1.5.0.
 
 ```bash
 bun install --frozen-lockfile
