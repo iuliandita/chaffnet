@@ -8,7 +8,7 @@ values normalized to 0..1 plus machine-readable reason codes:
 - **spam** — likelihood the content is spam/abuse.
 - **slop** — likelihood the content is AI-generated low-value filler.
 
-It is built for non-WordPress stacks and for AI agents: a single stateless endpoint, structured
+It is built for non-WordPress stacks and for AI agents: a small stateless scoring API, structured
 output you can branch on, and a hosted option when you do not want to run the infrastructure.
 
 ## Why
@@ -37,7 +37,7 @@ cargo run -p chaffnet-server
 curl -s localhost:8080/v1/check \
   -H 'content-type: application/json' \
   -d '{"text":"BUY CHEAP WATCHES https://a.io https://b.io FREE FREE","context":"comment"}'
-# => {"spam":0.9...,"slop":0.1...,"reasons":["high_link_ratio","excessive_capitalization"]}
+# => {"spam":0.9...,"slop":0.2...,"reasons":["high_link_ratio"]}
 ```
 
 Config via env: `CHAFFNET_BIND` (default `0.0.0.0:8080`), `CHAFFNET_DB` (default `chaffnet.redb`).
@@ -115,7 +115,7 @@ content or identifiers. Billing, anonymous signup, and horizontal storage remain
 
 - Official **MCP server** - agents call `check_content` as a native read-only tool.
 - API keys are set by the operator through `CHAFFNET_API_KEYS`; see [hosted mode](docs/hosted.md).
-- `/llms.txt`, a single-endpoint OpenAPI spec, and copy-paste `curl` examples.
+- `/llms.txt`, an OpenAPI spec for check, batch and hosted feedback, and copy-paste `curl` examples.
 - **Batch endpoint** for processing queues.
 
 ## Evaluation
