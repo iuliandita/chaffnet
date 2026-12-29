@@ -1,4 +1,4 @@
-FROM rust:1.97.0-trixie@sha256:b92b8c8574f8f3b207fcb0912fb3e2de4041580b5934d90312d53938c9a038a9 AS build
+FROM rust:1.101.0-trixie@sha256:5acc77a1b13f4770295cabb9bec92ad15fea1f773af2e468a26af954b2fb31be AS build
 
 ARG TARGETARCH
 WORKDIR /src
@@ -15,14 +15,14 @@ RUN mkdir -p crates/chaffnet-core/src crates/chaffnet-eval/src crates/chaffnet-s
     printf 'fn main() {}\n' > crates/chaffnet-server/src/main.rs
 
 RUN --mount=type=cache,id=chaffnet-cargo-registry-${TARGETARCH},target=/usr/local/cargo/registry \
-    --mount=type=cache,id=chaffnet-target-rust197-trixie-${TARGETARCH},target=/src/target \
+    --mount=type=cache,id=chaffnet-target-rust1101-trixie-${TARGETARCH},target=/src/target \
     cargo build --locked --release -p chaffnet-server
 
 COPY crates crates
 COPY models models
 
 RUN --mount=type=cache,id=chaffnet-cargo-registry-${TARGETARCH},target=/usr/local/cargo/registry \
-    --mount=type=cache,id=chaffnet-target-rust197-trixie-${TARGETARCH},target=/src/target \
+    --mount=type=cache,id=chaffnet-target-rust1101-trixie-${TARGETARCH},target=/src/target \
     find crates -name '*.rs' -exec touch {} + && \
     cargo build --locked --release -p chaffnet-server && \
     mkdir -p /out/data && \
