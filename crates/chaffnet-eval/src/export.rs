@@ -83,7 +83,10 @@ fn text_group(text: &str) -> String {
         .map(str::to_lowercase)
         .collect::<Vec<_>>()
         .join(" ");
-    format!("{:x}", Sha256::digest(normalized.as_bytes()))
+    Sha256::digest(normalized.as_bytes())
+        .iter()
+        .map(|byte| format!("{byte:02x}"))
+        .collect()
 }
 
 pub fn export_reader<R: BufRead, W: Write>(
@@ -192,6 +195,14 @@ mod tests {
         spam_model_features, spam_rule_offset, SPAM_MODEL_FEATURE_NAMES,
     };
     use std::io::Cursor;
+
+    #[test]
+    fn text_group_preserves_sha256_hex() {
+        assert_eq!(
+            text_group("  ABC  "),
+            "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+        );
+    }
 
     #[test]
     fn exports_spam_labeled_rows_with_rust_features() {
