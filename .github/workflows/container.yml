@@ -116,7 +116,7 @@ jobs:
   publish:
     if: github.event_name != 'pull_request'
     needs: publish-platform
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     permissions:
       contents: read
       packages: write
